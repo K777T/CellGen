@@ -1,0 +1,10 @@
+# Termux CLI packages (install via pkg / apt)
+termux-api
+fastfetch
+golang
+
+# Manual / external requirements
+# - Termux:API APK from F-Droid (required for termux-call-log)
+# - Storage permission grant (via termux-setup-storage)
+# - Compiled binary at ~/callgen-build/callgen
+# - Launcher script at ~/callgen.sh
