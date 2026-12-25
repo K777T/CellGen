@@ -7,37 +7,40 @@ CallGen is a Termux utility for managing call log CSV files and number lists wit
 - Android device with **Termux**
 - Active internet connection (required for license verification)
 - **Termux:API** app installed from F-Droid (required if you use system call log import)
-- Valid license key
+- Valid license key (`CG-...`)
 
 ## Installation (Termux)
-#  pkg install git -y
-1. Clone the repository:
+
+1. Install `git` and clone the repository:
    ```bash
-   git clone <YOUR_REPO_URL>
-   cd <YOUR_REPO_FOLDER>
+   pkg install git -y
+   git clone [https://github.com/K777T/CellGen.git](https://github.com/K777T/CellGen.git)
+   cd CellGen
 
  * Run the setup script:
    chmod +x setup.sh && ./setup.sh
 
- * Grant storage permission if prompted by termux-setup-storage, and install the Termux:API APK from F-Droid if needed.
+ * Grant storage permission if prompted by termux-setup-storage, and install the Termux:API APK from F-Droid if you plan to import system call logs.
 Running the App
 Start the launcher from your Termux home directory:
 ~/callgen.sh
 
-Or from inside the home folder:
+Or, if you are already in ~:
 ./callgen.sh
 
 On first launch, enter your license key when prompted.
-Files Used
- * setup.sh — Installs required Termux packages, sets up permissions, and creates ~/callgen.sh
- * requirements.txt — Package and setup notes
- * ~/callgen.sh — Launcher script that runs callgen
- * ~/callgen-build/callgen — Compiled executable
+Files in Repository & Setup
+ * setup.sh — Installs required Termux packages, sets up storage permissions, and prepares the launcher
+ * callgen.sh — Launcher script that runs the callgen binary
+ * callgen-build/ — Build files and compiled callgen executable
+ * requirement.txt — Package and environment notes
+ * Readme.md — User setup and usage guide
 Troubleshooting
- * termux-call-log not found: Install termux-api (pkg install termux-api) and also install the Termux:API app from F-Droid.
- * App exits immediately: Check that your internet connection is on, your license key is valid/not expired, and you are launching via ~/callgen.sh.
- * Storage errors: Run termux-setup-storage and allow storage access in Android settings.
-
-<FollowUp label="Want me to add a short License & Usage notice section at the bottom?" query="Add a concise License and Usage notice section to the user README.md."/>
-
-
+ * termux-call-log not found: Run pkg install termux-api and install the Termux:API app from F-Droid.
+ * App exits immediately: Check that your internet connection is active, your license key is valid and not expired, and you are launching via ~/callgen.sh.
+ * Storage errors: Run termux-setup-storage and allow storage access in Android app settings.
+ * Auth / binary errors: Make sure you did not rename, strip, or modify the binary inside callgen-build/, and re-verify your key with the admin if needed.
+License & Usage Notice
+ * Each license key is intended for authorized use and may bind to a single device.
+ * Use this utility only on data and devices you are authorized to manage.
+   
